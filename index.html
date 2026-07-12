@@ -182,12 +182,10 @@
   <script type="module" src="js/app.js?v=3"></script>
   <script type="module" src="js/restaurants.js?v=3"></script>
   <script type="module">
-    import { generateFoodSvg } from './js/data.js?v=3';
-    
-    // Dynamically generate the hero visual to work offline
+    // Dynamically set the hero visual to a real burger image
     const heroImg = document.querySelector('.hero-img');
     if (heroImg) {
-      heroImg.src = generateFoodSvg("Gourmet Burger Box", "Burgers", "burger");
+      heroImg.src = "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80";
     }
   </script>
 </body>
