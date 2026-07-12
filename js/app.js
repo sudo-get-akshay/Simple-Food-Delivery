@@ -224,44 +224,88 @@ export async function initClerk() {
   const container = document.getElementById('clerk-auth-gate');
   const userButtonContainer = document.getElementById('clerk-user-button');
   
-  // Checking for Clerk SDK presence
-  if (typeof window.Clerk !== 'undefined') {
-    try {
-      if (!window.Clerk.isReady()) {
+  if (window.Clerk) {
+    if (!window.Clerk.isReady()) {
+      try {
         await window.Clerk.load({
           publishableKey: CONFIG.CLERK_PUBLISHABLE_KEY
         });
+      } catch (e) {
+        console.warn("Clerk load failed:", e);
+        return handleMockAuth(container, userButtonContainer);
       }
-      
-      const user = window.Clerk.user;
-      
-      if (user) {
-        // Authenticated State
-        if (userButtonContainer) {
-          window.Clerk.mountUserButton(userButtonContainer, {
-            afterSignOutUrl: window.location.href
-          });
-        }
-        return {
-          isSignedIn: true,
-          email: user.primaryEmailAddress.emailAddress,
-          fullName: user.fullName || "Google User"
-        };
-      } else {
-        // Unauthenticated State
-        if (container) {
-          window.Clerk.mountSignIn(container, {
-            redirectUrl: window.location.href
-          });
-        }
-        return { isSignedIn: false };
-      }
-    } catch (e) {
-      console.warn("Clerk load failed. Switching to offline mock bypass mode.", e);
     }
+    return handleRealAuth(window.Clerk, container, userButtonContainer);
   }
 
-  // MOCK Auth Fallback (Works 100% offline or when Clerk servers are blocked)
+  // Load dynamically
+  return new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.clerk.io/clerk.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.setAttribute('data-clerk-publishable-key', CONFIG.CLERK_PUBLISHABLE_KEY);
+    
+    script.onload = async () => {
+      if (window.Clerk) {
+        try {
+          if (!window.Clerk.isReady()) {
+            await window.Clerk.load({
+              publishableKey: CONFIG.CLERK_PUBLISHABLE_KEY
+            });
+          }
+          resolve(handleRealAuth(window.Clerk, container, userButtonContainer));
+        } catch (err) {
+          console.warn("Clerk load failed after script load:", err);
+          resolve(handleMockAuth(container, userButtonContainer));
+        }
+      } else {
+        resolve(handleMockAuth(container, userButtonContainer));
+      }
+    };
+    
+    script.onerror = () => {
+      console.warn("Clerk script load failed.");
+      resolve(handleMockAuth(container, userButtonContainer));
+    };
+    document.head.appendChild(script);
+  });
+}
+
+function handleRealAuth(clerk, container, userButtonContainer) {
+  const user = clerk.user;
+  if (user) {
+    // Authenticated State
+    if (userButtonContainer) {
+      userButtonContainer.innerHTML = ''; // Clear fallback buttons
+      clerk.mountUserButton(userButtonContainer, {
+        afterSignOutUrl: window.location.origin + window.location.pathname
+      });
+    }
+    return {
+      isSignedIn: true,
+      email: user.primaryEmailAddress.emailAddress,
+      fullName: user.fullName || "Google User"
+    };
+  } else {
+    // Unauthenticated State
+    if (userButtonContainer) {
+      userButtonContainer.innerHTML = `
+        <a href="checkout.html" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;">
+          Login
+        </a>
+      `;
+    }
+    if (container) {
+      clerk.mountSignIn(container, {
+        redirectUrl: window.location.href
+      });
+    }
+    return { isSignedIn: false };
+  }
+}
+
+function handleMockAuth(container, userButtonContainer) {
   const mockUser = JSON.parse(sessionStorage.getItem('simple_food_mock_user'));
   
   if (mockUser) {
@@ -282,6 +326,13 @@ export async function initClerk() {
       fullName: mockUser.fullName
     };
   } else {
+    if (userButtonContainer) {
+      userButtonContainer.innerHTML = `
+        <a href="checkout.html" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;">
+          Login
+        </a>
+      `;
+    }
     if (container) {
       container.innerHTML = `
         <div style="border: 1px solid var(--border-color); padding: 24px; border-radius: var(--radius-md); background: var(--bg-secondary);">
@@ -305,6 +356,21 @@ export async function initClerk() {
   }
 }
 
+// Render dynamic disclaimer
+export function initDisclaimer() {
+  const main = document.body;
+  if (!document.querySelector('.disclaimer-banner')) {
+    const banner = document.createElement('div');
+    banner.className = 'disclaimer-banner';
+    banner.innerHTML = `
+      <div class="disclaimer-text">
+        <strong>Educational UI Clone:</strong> This website is a demonstration build for training purposes under the TAP Academy Frontend Assignment. It is not affiliated with any brand. All transactions are simulated.
+      </div>
+    `;
+    main.insertBefore(banner, main.firstChild);
+  }
+}
+
 // ==========================================================================
 // App Initialization
 // ==========================================================================
@@ -313,4 +379,10 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCartBadge();
   initHeaderScroll();
   initNavigationDrawers();
+  initDisclaimer();
+  
+  // Safely initialize clerk (fails gracefully if off-line)
+  initClerk().catch(err => {
+    console.warn("Clerk failed to load. Authentication functions will work in demo/mock mode.", err);
+  });
 });

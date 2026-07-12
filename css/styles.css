@@ -1455,3 +1455,19 @@ img {
     margin-top: 8px;
   }
 }
+
+/* Educational Clone Disclaimer Styles */
+.disclaimer-banner {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px dashed var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  padding: 8px 0;
+  text-align: center;
+}
+
+.disclaimer-text {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
