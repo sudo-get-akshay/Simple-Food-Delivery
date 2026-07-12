@@ -2,7 +2,7 @@
 
 > Hungry? Browse restaurants → open a menu → add to cart → login with Google → order placed. 🛵
 
-🔗 **Live Demo:** [sudo-get-akshay.github.io/Simple-Food/](https://sudo-get-akshay.github.io/Simple-Food/) · **Code:** [github.com/sudo-get-akshay/Simple-Food](https://github.com/sudo-get-akshay/Simple-Food)
+🔗 **Live Demo:** [sudo-get-akshay.github.io/Simple-Food-Delivery/](https://sudo-get-akshay.github.io/Simple-Food-Delivery/) · **Code:** [github.com/sudo-get-akshay/Simple-Food-Delivery](https://github.com/sudo-get-akshay/Simple-Food-Delivery)
 
 ## 🗺 The user journey
 🏠 **Landing page** → 🍽 **Restaurant listing** (Veg/Non-veg filter) → 📋 **Menu page** → 🛒 **Cart** (items + delivery fee + grand total) → 🔐 **Google login (Clerk)** → ✅ **Order confirmed!**
