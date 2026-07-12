@@ -1,4 +1,4 @@
-// Simple Food Delivery - Restaurants & Menu Database
+// Simple Food Delivery - Restaurants & Menu Database (Bangalore Location)
 
 // Dynamic Food SVG generator (100% offline-friendly, zero network dependencies)
 export function generateFoodSvg(name, category, type) {
@@ -82,9 +82,9 @@ export function generateFoodSvg(name, category, type) {
     `;
   } else if (type === 'curry') {
     iconMarkup = `
-      <!-- Rice mound -->
+      <!-- Rice mound or Dosa fold -->
       <path d="M100 220 C 100 160, 200 160, 200 220 Z" fill="none" stroke="#121212" stroke-width="2.5"/>
-      <circle cx="150" cy="190" r="3" fill="#121212"/>
+      <path d="M80 230 L220 200" stroke="#F5A623" stroke-width="6" stroke-linecap="round"/>
       <!-- Curry bowl -->
       <path d="M200 220 C 200 270, 300 270, 300 220 Z" fill="none" stroke="#121212" stroke-width="2.5"/>
       <circle cx="250" cy="235" r="15" fill="#FF5A36" opacity="0.2"/>
@@ -165,249 +165,249 @@ export function generateFoodSvg(name, category, type) {
 
 export const restaurants = [
   {
-    id: "gourmet-garden",
-    name: "Gourmet Garden",
-    cuisines: ["Salads", "Healthy", "Soups"],
+    id: "vidyarthi-bhavan",
+    name: "Vidyarthi Bhavan",
+    cuisines: ["Indian", "Breakfast", "Veg"],
     rating: 4.8,
-    ratingCount: 180,
-    deliveryTime: "15-25 min",
+    ratingCount: 520,
+    deliveryTime: "15-20 min",
     deliveryFee: 50,
-    averagePrice: 350,
-    image: generateFoodSvg("Gourmet Garden", "Healthy", "facade"),
+    averagePrice: 150,
+    image: generateFoodSvg("Vidyarthi Bhavan", "Indian", "facade"),
     menu: [
       {
-        id: "garden-salad",
-        name: "Avocado Garden Salad",
-        price: 249,
-        description: "Fresh butterhead lettuce, sliced avocados, organic cherry tomatoes, sliced cucumbers and light olive-lemon dressing.",
-        isVeg: true,
-        rating: 4.7,
-        image: generateFoodSvg("Avocado Garden Salad", "Salads", "salad"),
-        category: "Starters"
-      },
-      {
-        id: "quinoa-bowl",
-        name: "Merino Protein Quinoa Bowl",
-        price: 329,
-        description: "Fluffy white quinoa layered with steam broccoli, tofu cubes, toasted pumpkin seeds, and clean garlic tahini.",
+        id: "masala-dosa",
+        name: "Special Masala Dosa",
+        price: 90,
+        description: "Bangalore's legendary thick, crispy, golden dosa served with rich ghee, potato sagu, and fresh coconut chutney.",
         isVeg: true,
         rating: 4.9,
-        image: generateFoodSvg("Protein Quinoa Bowl", "Healthy", "salad"),
+        image: generateFoodSvg("Special Masala Dosa", "Indian", "curry"),
         category: "Mains"
       },
       {
-        id: "detox-juice",
-        name: "Fresh Green Detox Cleanse",
-        price: 149,
-        description: "Cold pressed cucumber, green apple, fresh mint and celery juice with no added sugar.",
+        id: "rava-idli",
+        name: "Classic Rava Idli",
+        price: 75,
+        description: "Steamed semolina cake loaded with cashews, carrots, and coriander, served with pure ghee and sagu.",
         isVeg: true,
-        rating: 4.5,
-        image: generateFoodSvg("Green Detox Cleanse", "Beverages", "drink"),
+        rating: 4.7,
+        image: generateFoodSvg("Classic Rava Idli", "Indian", "curry"),
+        category: "Starters"
+      },
+      {
+        id: "filter-coffee",
+        name: "Bangalore Filter Coffee",
+        price: 45,
+        description: "Traditional chicory coffee brewed with hot frothy milk and served in a brass tumbler and dabarah.",
+        isVeg: true,
+        rating: 4.9,
+        image: generateFoodSvg("Bangalore Filter Coffee", "Beverages", "drink"),
         category: "Beverages"
       }
     ]
   },
   {
-    id: "bistro-bella",
-    name: "Bistro Bella",
-    cuisines: ["Italian", "Pizza", "Pasta"],
-    rating: 4.6,
-    ratingCount: 310,
-    deliveryTime: "25-35 min",
-    deliveryFee: 50,
-    averagePrice: 600,
-    image: generateFoodSvg("Bistro Bella", "Italian", "facade"),
-    menu: [
-      {
-        id: "margherita-pizza",
-        name: "Classic Margherita Pizza",
-        price: 399,
-        description: "Sourdough crust topped with premium San Marzano tomato puree, fresh mozzarella rounds, and organic basil leaves.",
-        isVeg: true,
-        rating: 4.8,
-        image: generateFoodSvg("Classic Margherita Pizza", "Pizza", "pizza"),
-        category: "Mains"
-      },
-      {
-        id: "pepperoni-pizza",
-        name: "Spicy Pepperoni Pizza",
-        price: 499,
-        description: "Spiced pork pepperoni rounds, low-moisture mozzarella, and crushed red chillies on custom sourdough crust.",
-        isVeg: false,
-        rating: 4.9,
-        image: generateFoodSvg("Spicy Pepperoni Pizza", "Pizza", "pizza"),
-        category: "Mains"
-      },
-      {
-        id: "tiramisu",
-        name: "Espresso Tiramisu Classic",
-        price: 249,
-        description: "Layers of coffee-dipped ladyfinger biscuits, mascarpone cream cheese whipped with dark cocoa dust.",
-        isVeg: true,
-        rating: 4.7,
-        image: generateFoodSvg("Espresso Tiramisu Classic", "Desserts", "dessert"),
-        category: "Desserts"
-      }
-    ]
-  },
-  {
-    id: "saffron-spice",
-    name: "Saffron Spice",
-    cuisines: ["Indian", "Biryani", "Curry"],
+    id: "truffles",
+    name: "Truffles",
+    cuisines: ["Burgers", "American", "Fast Food"],
     rating: 4.7,
-    ratingCount: 420,
-    deliveryTime: "30-40 min",
-    deliveryFee: 50,
-    averagePrice: 400,
-    image: generateFoodSvg("Saffron Spice", "Indian", "facade"),
-    menu: [
-      {
-        id: "paneer-tikka",
-        name: "Clayoven Paneer Tikka",
-        price: 289,
-        description: "Cubes of fresh malai paneer marinated in spiced yogurt and grilled to char-coal perfection in tandoor.",
-        isVeg: true,
-        rating: 4.6,
-        image: generateFoodSvg("Clayoven Paneer Tikka", "Starters", "curry"),
-        category: "Starters"
-      },
-      {
-        id: "chicken-biryani",
-        name: "Royal Chicken Dum Biryani",
-        price: 389,
-        description: "Aromatic basmati rice cooked on slow dum steam with tender chicken leg pieces, saffron strands, and fresh spices.",
-        isVeg: false,
-        rating: 4.9,
-        image: generateFoodSvg("Royal Chicken Dum Biryani", "Biryani", "curry"),
-        category: "Mains"
-      },
-      {
-        id: "gulab-jamun",
-        name: "Hot Saffron Gulab Jamun",
-        price: 99,
-        description: "Two dumplings made from reduced milk solids fried and dipped in warm cardamom and saffron sugar syrup.",
-        isVeg: true,
-        rating: 4.8,
-        image: generateFoodSvg("Saffron Gulab Jamun", "Desserts", "dessert"),
-        category: "Desserts"
-      }
-    ]
-  },
-  {
-    id: "wok-roll",
-    name: "Wok & Roll",
-    cuisines: ["Asian", "Noodles", "Sushi"],
-    rating: 4.5,
-    ratingCount: 195,
+    ratingCount: 480,
     deliveryTime: "20-30 min",
     deliveryFee: 50,
-    averagePrice: 450,
-    image: generateFoodSvg("Wok & Roll", "Asian", "facade"),
+    averagePrice: 400,
+    image: generateFoodSvg("Truffles", "Burgers", "facade"),
     menu: [
       {
-        id: "sushi-platter",
-        name: "Classic Salmon Sushi Platter",
-        price: 499,
-        description: "Six pieces of fresh sashimi-grade Norwegian salmon wrapped on vinegar rice, served with hot wasabi and ginger.",
+        id: "cheese-burst-burger",
+        name: "All-American Cheese Burger",
+        price: 269,
+        description: "Flame-grilled chicken/beef patty topped with double molten cheddar cheese slice, fresh pickles, and Truffles' secret burger sauce.",
         isVeg: false,
         rating: 4.8,
-        image: generateFoodSvg("Salmon Sushi Platter", "Sushi", "sushi"),
+        image: generateFoodSvg("All-American Cheese Burger", "Burgers", "burger"),
+        category: "Mains"
+      },
+      {
+        id: "truffles-veg-burger",
+        name: "Truffles Veg Special Burger",
+        price: 199,
+        description: "Crispy fried patty made of potato, peas, and green vegetables, topped with onions, tomatoes, and garlic mayonnaise.",
+        isVeg: true,
+        rating: 4.6,
+        image: generateFoodSvg("Truffles Veg Burger", "Burgers", "burger"),
+        category: "Mains"
+      },
+      {
+        id: "fudge-shake",
+        name: "Gooey Chocolate Fudge Shake",
+        price: 169,
+        description: "Premium cocoa fudge blended with whole milk, vanilla bean ice cream, and topped with hot chocolate swirls.",
+        isVeg: true,
+        rating: 4.7,
+        image: generateFoodSvg("Chocolate Fudge Shake", "Beverages", "drink"),
+        category: "Beverages"
+      }
+    ]
+  },
+  {
+    id: "toit",
+    name: "Toit Indiranagar",
+    cuisines: ["Italian", "Pizza", "Pasta"],
+    rating: 4.8,
+    ratingCount: 390,
+    deliveryTime: "25-35 min",
+    deliveryFee: 50,
+    averagePrice: 700,
+    image: generateFoodSvg("Toit Indiranagar", "Italian", "facade"),
+    menu: [
+      {
+        id: "toit-margherita",
+        name: "Toit Margherita Sourdough",
+        price: 449,
+        description: "Wood-fired sourdough crust topped with premium San Marzano tomato sauce, fresh buffalo mozzarella, and organic basil leaves.",
+        isVeg: true,
+        rating: 4.8,
+        image: generateFoodSvg("Toit Margherita Sourdough", "Pizza", "pizza"),
+        category: "Mains"
+      },
+      {
+        id: "toit-pepperoni",
+        name: "Toit Pepperoni Special Pizza",
+        price: 549,
+        description: "Spiced Italian pork pepperoni rounds, low-moisture mozzarella, and crushed red chillies on custom wood-fired sourdough crust.",
+        isVeg: false,
+        rating: 4.9,
+        image: generateFoodSvg("Toit Pepperoni Pizza", "Pizza", "pizza"),
+        category: "Mains"
+      },
+      {
+        id: "toit-tiramisu",
+        name: "Toit Signature Tiramisu",
+        price: 279,
+        description: "Layers of coffee-dipped ladyfinger biscuits, mascarpone cream cheese whipped with dark cocoa dust and single-origin espresso.",
+        isVeg: true,
+        rating: 4.8,
+        image: generateFoodSvg("Toit Signature Tiramisu", "Desserts", "dessert"),
+        category: "Desserts"
+      }
+    ]
+  },
+  {
+    id: "empire-restaurant",
+    name: "Empire Restaurant",
+    cuisines: ["Biryani", "North Indian", "Kebabs"],
+    rating: 4.5,
+    ratingCount: 650,
+    deliveryTime: "25-35 min",
+    deliveryFee: 50,
+    averagePrice: 350,
+    image: generateFoodSvg("Empire Restaurant", "Biryani", "facade"),
+    menu: [
+      {
+        id: "empire-chicken-biryani",
+        name: "Empire Special Chicken Biryani",
+        price: 329,
+        description: "Aromatic, long-grain basmati rice cooked on slow dum steam with tender marinated chicken pieces and classic Malabar spices.",
+        isVeg: false,
+        rating: 4.7,
+        image: generateFoodSvg("Empire Chicken Biryani", "Biryani", "curry"),
+        category: "Mains"
+      },
+      {
+        id: "empire-paneer-tikka",
+        name: "Empire Tandoori Paneer Tikka",
+        price: 279,
+        description: "Cubes of soft paneer marinated in Kashmiri chili yogurt and tandoor-grilled to char-coal perfection.",
+        isVeg: true,
+        rating: 4.6,
+        image: generateFoodSvg("Empire Paneer Tikka", "Indian", "curry"),
         category: "Starters"
       },
       {
-        id: "shoyu-ramen",
-        name: "Classic Shoyu Ramen Bowl",
-        price: 399,
-        description: "Traditional wheat noodles in rich soy-dashi broth topped with bamboo shoots, green onions, and half boiled egg.",
-        isVeg: false,
-        rating: 4.7,
-        image: generateFoodSvg("Shoyu Ramen Bowl", "Noodles", "noodles"),
-        category: "Mains"
-      },
-      {
-        id: "iced-matcha",
-        name: "Iced Ceremonial Matcha Latte",
-        price: 199,
-        description: "Organic stone-ground Japanese matcha whisked with cold oat milk and a touch of agave nectar.",
-        isVeg: true,
-        rating: 4.6,
-        image: generateFoodSvg("Iced Matcha Latte", "Beverages", "drink"),
-        category: "Beverages"
-      }
-    ]
-  },
-  {
-    id: "burger-box",
-    name: "The Burger Box",
-    cuisines: ["Burgers", "Fast Food", "Snacks"],
-    rating: 4.4,
-    ratingCount: 280,
-    deliveryTime: "15-25 min",
-    deliveryFee: 50,
-    averagePrice: 250,
-    image: generateFoodSvg("The Burger Box", "Burgers", "facade"),
-    menu: [
-      {
-        id: "cheeseburger",
-        name: "Classic Gourmet Cheeseburger",
-        price: 249,
-        description: "Flame-grilled chicken/beef patty topped with cheddar cheese slice, fresh pickles, and house burger sauce.",
-        isVeg: false,
-        rating: 4.6,
-        image: generateFoodSvg("Gourmet Cheeseburger", "Burgers", "burger"),
-        category: "Mains"
-      },
-      {
-        id: "veg-burger",
-        name: "Crispy Potato Veggie Burger",
-        price: 189,
-        description: "Crispy fried patty made of potato, peas and spices, topped with onions, tomatoes and eggless garlic spread.",
+        id: "empire-lime-juice",
+        name: "Empire Fresh Mint Lime Juice",
+        price: 79,
+        description: "Fresh lime squeezed over iced water with fresh garden mint leaves and sugar syrup.",
         isVeg: true,
         rating: 4.5,
-        image: generateFoodSvg("Crispy Potato Veggie Burger", "Burgers", "burger"),
-        category: "Mains"
-      },
-      {
-        id: "choc-shake",
-        name: "Decadent Double Chocolate Shake",
-        price: 159,
-        description: "Premium cocoa blended with whole milk, vanilla bean ice cream and topped with dark chocolate curls.",
-        isVeg: true,
-        rating: 4.7,
-        image: generateFoodSvg("Double Chocolate Shake", "Beverages", "drink"),
+        image: generateFoodSvg("Empire Lime Juice", "Beverages", "drink"),
         category: "Beverages"
       }
     ]
   },
   {
-    id: "sweet-treats",
-    name: "Sweet Treats Bakery",
-    cuisines: ["Desserts", "Bakery", "Beverages"],
-    rating: 4.8,
-    ratingCount: 160,
-    deliveryTime: "10-20 min",
+    id: "burma-burma",
+    name: "Burma Burma",
+    cuisines: ["Asian", "Noodles", "Salads"],
+    rating: 4.7,
+    ratingCount: 230,
+    deliveryTime: "30-40 min",
     deliveryFee: 50,
-    averagePrice: 200,
-    image: generateFoodSvg("Sweet Treats Bakery", "Desserts", "facade"),
+    averagePrice: 500,
+    image: generateFoodSvg("Burma Burma", "Asian", "facade"),
     menu: [
       {
-        id: "velvet-cupcake",
-        name: "Red Velvet Cream Cupcake",
-        price: 119,
-        description: "Fluffy red velvet sponge base topped with premium cream cheese frosting and sweet sprinkles.",
+        id: "burmese-khow-suey",
+        name: "Burmese Oh No Khow Suey",
+        price: 429,
+        description: "Our signature dish. Noodles in a fragrant, spiced coconut milk broth, served with an assortment of crispy toppings and lemon.",
         isVeg: true,
         rating: 4.9,
-        image: generateFoodSvg("Red Velvet Cupcake", "Desserts", "dessert"),
+        image: generateFoodSvg("Burmese Khow Suey", "Noodles", "noodles"),
+        category: "Mains"
+      },
+      {
+        id: "avocado-sushi",
+        name: "Avocado Cream Sushi Roll",
+        price: 449,
+        description: "Six pieces of seasoned sushi rice filled with fresh avocado, cucumber, and vegan cream cheese, served with pickled ginger.",
+        isVeg: true,
+        rating: 4.7,
+        image: generateFoodSvg("Avocado Cream Sushi Roll", "Sushi", "sushi"),
+        category: "Starters"
+      },
+      {
+        id: "green-tea-cooler",
+        name: "Burmese Green Tea Cooler",
+        price: 189,
+        description: "Organic iced green tea flavored with lime, lemongrass, and a touch of wild honey.",
+        isVeg: true,
+        rating: 4.6,
+        image: generateFoodSvg("Green Tea Cooler", "Beverages", "drink"),
+        category: "Beverages"
+      }
+    ]
+  },
+  {
+    id: "corner-house",
+    name: "Corner House Ice Cream",
+    cuisines: ["Desserts", "Ice Cream", "Bakery"],
+    rating: 4.9,
+    ratingCount: 580,
+    deliveryTime: "10-15 min",
+    deliveryFee: 50,
+    averagePrice: 200,
+    image: generateFoodSvg("Corner House Ice Cream", "Desserts", "facade"),
+    menu: [
+      {
+        id: "death-by-chocolate",
+        name: "Death by Chocolate Cupcake",
+        price: 129,
+        description: "Rich chocolate cupcake with a warm hot-fudge chocolate sauce core, topped with whipped dark chocolate icing.",
+        isVeg: true,
+        rating: 4.9,
+        image: generateFoodSvg("Death by Chocolate Cupcake", "Desserts", "dessert"),
         category: "Desserts"
       },
       {
-        id: "cold-brew",
-        name: "Vanilla Cold Brew Coffee",
-        price: 169,
-        description: "18-hour steep black cold brew coffee sweetened with natural Madagascar vanilla syrup.",
+        id: "mocha-fudge-brew",
+        name: "Iced Mocha Fudge Brew",
+        price: 159,
+        description: "Cold-steeped coffee blend layered with Corner House signature hot fudge sauce and whole milk cream.",
         isVeg: true,
-        rating: 4.7,
-        image: generateFoodSvg("Vanilla Cold Brew Coffee", "Beverages", "drink"),
+        rating: 4.8,
+        image: generateFoodSvg("Iced Mocha Fudge Brew", "Beverages", "drink"),
         category: "Beverages"
       }
     ]
